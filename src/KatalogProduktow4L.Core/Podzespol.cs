@@ -9,7 +9,20 @@ namespace KatalogProduktow4L.Core
     /// </summary>
     public class Podzespol : Produkt //Podzespol dziedziczy po klasie Produkt
     {
-        public string Producent { get; set; } //oprocz pól z klasy Produkt, Podzespol ma dodatkowe pole Producent
+        private string producent;
+        public string Producent
+        {
+            get { return producent; }
+            set
+            {
+                if (producent != value)
+                {
+                    producent = value;
+                    Zmiana(nameof(Producent));
+                    Zmiana(nameof(OpisProduktu));
+                }
+            }
+        }
 
         //ponownie nadpisujemy funkcje tostring aby wypisywala wszystkie pola z klasy Produkt oraz pole Producent
         //w ten sposób klasa dziedzicząca ma inną implementację dla tej samej funkcji niż klasa bazowa

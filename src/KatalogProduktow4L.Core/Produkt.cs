@@ -36,6 +36,8 @@ namespace KatalogProduktow4L.Core
                 {
                     cena = value; //zapisz nową cenę
                     Zmiana(nameof(Cena));//powiadom, że zmieniła się cena
+                    Zmiana(nameof(WartoscMagazynu)); //powiadom, że zmieniła się wartość magazynu
+                    Zmiana(nameof(OpisProduktu)); //powiadom, że zmienił się opis produktu
                 }
             }
         }
