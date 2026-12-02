@@ -138,7 +138,7 @@
                         <ComboBoxItem Content="Akcesoria" />
                         <ComboBoxItem Content="Usługi" />
                     </ComboBox>
-                    <Button x:Name="NowyProduktButton" 
+                    <Button x:Name="NowyProduktButton" Click="NowyProduktButton_Click"
                             Content="Dodaj Produkt"  Margin="0,5,0,0"
                             Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" />
                 </Grid>

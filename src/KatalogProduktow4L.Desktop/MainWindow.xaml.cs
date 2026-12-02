@@ -1,4 +1,5 @@
 ﻿using KatalogProduktow4L.Core;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,10 +18,11 @@ namespace KatalogProduktow4L.Desktop
     /// </summary>
     public partial class MainWindow : Window
     {
+        private ObservableCollection<Produkt> produkty;
         public MainWindow()
         {
             InitializeComponent();
-            var produkty = new List<Produkt>
+            produkty = new ObservableCollection<Produkt>
             {
                 new Podzespol {Nazwa = "Procesor Intel Core i9", Producent= "Intel" , Cena = 1500, Kategoria = "Podzespoły", Ilosc = 10},
                 new Akcesorium {Nazwa = "Myszka Logitech", Cena = 100, Kategoria = "Akcesoria", Ilosc = 50, Kolor="Czarny"},
@@ -44,6 +46,23 @@ namespace KatalogProduktow4L.Desktop
             {
                 KolorPanel.Visibility = Visibility.Visible;
             }
+        }
+
+        private void NowyProduktButton_Click(object sender, RoutedEventArgs e)
+        {
+            //pobierzmy dane z pól tekstowych
+            string rodzaj = "Produkt"; //póki co ustawiamy na "Produkt", później można dodać wybór rodzaju produktu
+            string nazwa = NowyNazwaTextBox.Text;
+            double cena = double.Parse(NowyCenaTextBox.Text);
+            int ilosc = int.Parse(NowyIloscTextBox.Text);
+            string kategoria = (NowyKategoriaComboBox.SelectedItem as ComboBoxItem).Content as string ?? "";
+
+            produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
+            WartoscProduktowTextBlock.Text = Magazyn.WartoscMagazynu(produkty).ToString("F2") + " zł";
+            // praca samodzielna: dodaj walidację danych wprowadzanych przez użytkownika,
+            // np. sprawdzenie czy cena i ilość są liczbami dodatnimi, czy nazwa nie jest pusta itp.
+            //sygnalizuj błędy przez messagebox
         }
     }
 }
