@@ -30,5 +30,20 @@ namespace KatalogProduktow4L.Desktop
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
             WartoscProduktowTextBlock.Text = Magazyn.WartoscMagazynu(produkty).ToString("F2") + " zł";
         }
+
+        private void ProduktyListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            KolorPanel.Visibility = Visibility.Collapsed;
+            ProducentPanel.Visibility = Visibility.Collapsed;
+
+            if(ProduktyListBox.SelectedItem is Podzespol)
+            {
+                ProducentPanel.Visibility = Visibility.Visible;
+            }
+            else if (ProduktyListBox.SelectedItem is Akcesorium )
+            {
+                KolorPanel.Visibility = Visibility.Visible;
+            }
+        }
     }
 }
