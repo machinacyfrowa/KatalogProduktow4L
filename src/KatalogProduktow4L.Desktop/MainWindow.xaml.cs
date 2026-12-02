@@ -28,7 +28,7 @@ namespace KatalogProduktow4L.Desktop
             };
             ProduktyListBox.ItemsSource = produkty;
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
-            WartoscProduktowTextBlock.Text = Magazyn.WartoscMagazynu(produkty).ToString("F2") + "zł";
+            WartoscProduktowTextBlock.Text = Magazyn.WartoscMagazynu(produkty).ToString("F2") + " zł";
         }
     }
 }
