@@ -113,6 +113,8 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -120,7 +122,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Rodzaj:"/>
                     <StackPanel Grid.Row="0" Grid.Column="1">
-                        <RadioButton x:Name="NowyRodzajRadioButtonProdukt" Content="Produkt" GroupName="NowyRodzaj"/>
+                        <RadioButton x:Name="NowyRodzajRadioButtonProdukt" Content="Produkt" GroupName="NowyRodzaj" Checked="NowyRodzajRadioButton_Checked"/>
                         <RadioButton x:Name="NowyRodzajRadioButtonPodzespol" Content="Podzespół" GroupName="NowyRodzaj"/>
                         <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium" Content="Akcesorium" GroupName="NowyRodzaj"/>
                         <RadioButton x:Name="NowyRodzajRadioButtonUsluga" Content="Usługa" GroupName="NowyRodzaj"/>
@@ -138,9 +140,28 @@
                         <ComboBoxItem Content="Akcesoria" />
                         <ComboBoxItem Content="Usługi" />
                     </ComboBox>
+                    <!-- panel koloru i producenta - oba widoczne tylko dla odpowiednich produktów -->
+                    <Grid x:Name="NowyKolorPanel" Visibility="Collapsed"
+                            Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Kolor:"/>
+                        <TextBox x:Name="NowyKolorTextBox" Grid.Column="1" Text="{Binding Kolor}" />
+                    </Grid>
+                    <Grid x:Name="NowyProducentPanel" Visibility="Collapsed"
+        Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Producent:"/>
+                        <TextBox x:Name="NowyProducentTextBox" Grid.Column="1" Text="{Binding Producent}" />
+                    </Grid>
                     <Button x:Name="NowyProduktButton" Click="NowyProduktButton_Click"
                             Content="Dodaj Produkt"  Margin="0,5,0,0"
-                            Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" />
+                            Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" />
                 </Grid>
             </GroupBox>
         </Grid>

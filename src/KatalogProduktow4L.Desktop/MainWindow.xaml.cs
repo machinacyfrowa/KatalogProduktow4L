@@ -51,18 +51,50 @@ namespace KatalogProduktow4L.Desktop
         private void NowyProduktButton_Click(object sender, RoutedEventArgs e)
         {
             //pobierzmy dane z pól tekstowych
-            string rodzaj = "Produkt"; //póki co ustawiamy na "Produkt", później można dodać wybór rodzaju produktu
             string nazwa = NowyNazwaTextBox.Text;
-            double cena = double.Parse(NowyCenaTextBox.Text);
-            int ilosc = int.Parse(NowyIloscTextBox.Text);
+            if(!double.TryParse(NowyCenaTextBox.Text, out double cena) || cena <= 0)
+            {
+                MessageBox.Show("Cena musi być liczbą dodatnią.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if(!int.TryParse(NowyIloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                MessageBox.Show("Ilość musi być liczbą nieujemną.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (NowyKategoriaComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Proszę wybrać kategorię.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             string kategoria = (NowyKategoriaComboBox.SelectedItem as ComboBoxItem).Content as string ?? "";
-
-            produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+         
+            if(NowyRodzajRadioButtonAkcesorium.IsChecked ?? false)
+                produkty.Add(new Akcesorium { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+            else if(NowyRodzajRadioButtonPodzespol.IsChecked ?? false)
+                produkty.Add(new Podzespol { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+            else if(NowyRodzajRadioButtonUsluga.IsChecked ?? false)
+                produkty.Add(new Usluga { Nazwa = nazwa, Cena = cena, Kategoria = kategoria });
+            else //jeżeli nic nie zaznaczysz to zrobi generyczny produkt
+                produkty.Add(new Produkt { Nazwa = nazwa, Cena = cena, Ilosc = ilosc, Kategoria = kategoria });
+            
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
             WartoscProduktowTextBlock.Text = Magazyn.WartoscMagazynu(produkty).ToString("F2") + " zł";
-            // praca samodzielna: dodaj walidację danych wprowadzanych przez użytkownika,
-            // np. sprawdzenie czy cena i ilość są liczbami dodatnimi, czy nazwa nie jest pusta itp.
-            //sygnalizuj błędy przez messagebox
+        }
+
+        private void NowyRodzajRadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            //wyłączamy oba panele, a w zależności od zaznaczonego radiobuttona włączamy odpowiedni
+            NowyKolorPanel.Visibility = Visibility.Collapsed;
+            NowyProducentPanel.Visibility = Visibility.Collapsed;
+            if(NowyRodzajRadioButtonPodzespol.IsChecked ?? false)
+            {
+                NowyProducentPanel.Visibility = Visibility.Visible;
+            }
+            if (NowyRodzajRadioButtonAkcesorium.IsChecked ?? false)
+            {
+                NowyKolorPanel.Visibility = Visibility.Visible;
+            }
         }
     }
 }
