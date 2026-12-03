@@ -123,9 +123,9 @@
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Rodzaj:"/>
                     <StackPanel Grid.Row="0" Grid.Column="1">
                         <RadioButton x:Name="NowyRodzajRadioButtonProdukt" Content="Produkt" GroupName="NowyRodzaj" Checked="NowyRodzajRadioButton_Checked"/>
-                        <RadioButton x:Name="NowyRodzajRadioButtonPodzespol" Content="Podzespół" GroupName="NowyRodzaj"/>
-                        <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium" Content="Akcesorium" GroupName="NowyRodzaj"/>
-                        <RadioButton x:Name="NowyRodzajRadioButtonUsluga" Content="Usługa" GroupName="NowyRodzaj"/>
+                        <RadioButton x:Name="NowyRodzajRadioButtonPodzespol" Content="Podzespół" GroupName="NowyRodzaj" Checked="NowyRodzajRadioButton_Checked"/>
+                        <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium" Content="Akcesorium" GroupName="NowyRodzaj" Checked="NowyRodzajRadioButton_Checked"/>
+                        <RadioButton x:Name="NowyRodzajRadioButtonUsluga" Content="Usługa" GroupName="NowyRodzaj" Checked="NowyRodzajRadioButton_Checked"/>
                     </StackPanel>
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Nazwa:" Margin="0,5,0,0"/>
                     <TextBox x:Name="NowyNazwaTextBox" Grid.Row="1" Grid.Column="1"
